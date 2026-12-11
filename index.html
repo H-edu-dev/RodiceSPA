@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prý… Co se povídá o Hejného metodě</title>
+<link rel="preconnect" href="https://www.h-mat.cz" crossorigin>
+<style>
+  :root {
+    --paper:      #FAF9F4;
+    --surface:    #FFFFFF;
+    --surface-2:  #F2F0E8;
+    --ink:        #14302B;
+    --muted:      #5E6E6A;
+    --grid:       #D3E0E3;
+    --rule:       #DEDACE;
+    --ochre:      #B06E14;
+    --ochre-soft: #F6ECD9;
+    --pine:       #2C5F52;
+    --pine-soft:  #E2EDE8;
+
+    --display: "Newsreader", Georgia, "Times New Roman", serif;
+    --body: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "Azeret Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --measure: 34rem;
+    --wide: 68rem;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; line-height: 1.15; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .wrap { width: 100%; max-width: var(--wide); margin-inline: auto; padding-inline: 20px; }
+  .col  { max-width: var(--measure); }
+
+  section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .eyebrow {
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ochre); margin: 0;
+  }
+  .subtitle {
+    font-family: var(--body); font-size: 1rem; font-weight: 600;
+    color: var(--ochre); margin-top: .4rem;
+  }
+  .lede { font-size: 1.1875rem; color: var(--muted); }
+
+  /* Hero intro: both paragraphs share one size and weight. */
+  .hero-intro { font-size: 1.125rem; color: var(--ink); }
+
+  .stack    { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  /* ---------- prototype bar ---------- */
+  .protobar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: var(--ink); color: var(--paper);
+    font-size: .8125rem; line-height: 1.4;
+  }
+  .protobar .wrap {
+    display: flex; flex-wrap: wrap; gap: .75rem 1.25rem;
+    align-items: center; justify-content: space-between; padding-block: .6rem;
+  }
+  .protobar strong { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .7rem; }
+  .protobar span { opacity: .75; }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4rem); }
+  .hero h1 {
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+    letter-spacing: -.015em; margin-bottom: .5rem;
+  }
+  .hero h2 {
+    font-size: clamp(1.375rem, 3.2vw, 2rem);
+    color: var(--ochre); font-style: italic; font-weight: 400;
+  }
+  .video-wrap { display:flex; flex-direction:column; gap:.5rem; }
+.video-hint { font-weight:700; color:var(--ochre); font-size:1.05rem; }
+.after-tiles { margin-top:1.25rem; font-weight:600; }
+.donor-note { margin-top:.75rem; font-size:.9375rem; color:var(--muted); }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+  .btn {
+    display: inline-block; font: inherit; font-weight: 600; cursor: pointer;
+    padding: .7rem 1.4rem; border-radius: 4px; text-decoration: none;
+    border: 1.5px solid var(--ink); transition: transform .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-ghost   { background: transparent; color: var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+
+  /* ---------- pillar tiles ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .tile {
+    display: block; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-top: 3px solid var(--ochre);
+    padding: 1.4rem; border-radius: 2px;
+  }
+  .tile:hover { border-color: var(--ochre); }
+  .tile h3 { font-size: 1.3rem; margin-bottom: .25rem; }
+  .tile .sub { font-weight: 600; font-size: .9375rem; color: var(--ochre); display: block; margin-bottom: .6rem; }
+  .tile p { font-size: .9375rem; color: var(--muted); }
+
+  /* ---------- pillar bodies ---------- */
+  .pillar h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); }
+  .pillar h3 { font-size: 1.1875rem; }
+  .callout {
+    background: var(--pine-soft); border-radius: 2px;
+    padding: 1.25rem 1.4rem; border-left: 3px solid var(--pine);
+  }
+  .callout h3 { margin: 0 0 .4rem; color: var(--pine); font-size: 1.25rem; }
+  ul.clean { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .55rem; }
+  ul.clean li::marker { color: var(--ochre); }
+
+  /* ---------- parallel-point grids (the tables in the copy doc) ---------- */
+  .points { display: grid; gap: 1px; margin-top: 2rem; background: var(--rule); border: 1px solid var(--rule); }
+  .points.four { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .points.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .point { background: var(--surface); padding: 1.3rem 1.25rem; display: flex; flex-direction: column; gap: .6rem; }
+  .point h3 { font-size: 1.125rem; color: var(--ink); }
+  .point p { font-size: .9375rem; color: var(--muted); }
+
+  .media-card {
+    display: flex; gap: 1rem; align-items: center;
+    background: var(--surface-2); border: 1px solid var(--rule);
+    padding: 1rem 1.2rem; border-radius: 2px; text-decoration: none;
+  }
+  .media-card .play {
+    flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: var(--ochre); color: #fff;
+    display: grid; place-items: center; font-size: .9rem;
+  }
+  .media-card strong { display: block; font-size: .9375rem; }
+  .media-card span { font-size: .875rem; color: var(--muted); }
+
+  /* ---------- resource shelf (per pillar) ---------- */
+  .shelf { margin-top: 2rem; }
+  .shelf > h3 {
+    font-family: var(--body); font-size: .75rem; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: .9rem;
+  }
+  .shelf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .res {
+    display: flex; gap: .7rem; align-items: baseline;
+    background: var(--surface); border: 1px solid var(--rule);
+    padding: .7rem .9rem; border-radius: 2px; font-size: .9375rem;
+    text-decoration: none;
+  }
+  .res:hover { border-color: var(--ochre); }
+  .res .kind {
+    flex: none; font-family: var(--mono); font-size: .625rem; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--pine); background: var(--pine-soft);
+    padding: .2rem .4rem; border-radius: 2px;
+  }
+
+  /* ---------- info box ---------- */
+  .infobox {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--ink);
+    border-left-width: 3px; padding: 1.25rem 1.4rem; border-radius: 2px;
+  }
+  .infobox .ico {
+    flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 1rem; line-height: 1;
+  }
+  .infobox .body { display: flex; flex-direction: column; gap: .7rem; font-size: .9875rem; }
+
+  /* ---------- pyramid ---------- */
+  .gridpaper {
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .pyr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.75rem; margin-top: 2rem; }
+  .pyr-card {
+    background: var(--surface); border: 1px solid var(--rule);
+    padding: 1.4rem 1rem 1.6rem; border-radius: 2px; text-align: center;
+  }
+  .pyr-card .cap { font-size: .8125rem; color: var(--muted); margin-bottom: 1rem; min-height: 2.4em; }
+  .pyr { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+  .pyr-row { display: flex; gap: .3rem; justify-content: center; }
+  .cell {
+    width: 2.75rem; height: 2.4rem; text-align: center;
+    font-family: var(--mono); font-size: .9375rem; font-weight: 600;
+    color: var(--ink); background: var(--paper);
+    border: 1.5px solid var(--grid); border-radius: 2px;
+    padding: 0;
+  }
+  .cell:focus { outline: 2px solid var(--ochre); outline-offset: 1px; border-color: var(--ochre); }
+  .cell.fixed { background: var(--surface-2); border-color: var(--rule); color: var(--muted); }
+  .cell.ok { border-color: var(--pine); background: var(--pine-soft); color: var(--pine); }
+  .pyr-status { margin-top: 1rem; font-size: .9375rem; font-weight: 600; min-height: 1.5rem; color: var(--pine); }
+
+  .reveal {
+    margin-top: 2rem; background: var(--ink); color: var(--paper);
+    padding: 1.6rem 1.5rem; border-radius: 2px;
+  }
+  .reveal[hidden] { display: none !important; }
+  .reveal h3 { color: var(--paper); font-size: 1.375rem; margin-bottom: .75rem; }
+  .reveal p { margin-bottom: .75rem; opacity: .9; }
+  .reveal p:last-child { margin-bottom: 0; }
+  .reveal strong { color: var(--ochre); }
+
+  /* ---------- two panels ---------- */
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.75rem; }
+  .panel { background: var(--surface); border: 1px solid var(--rule); padding: 1.3rem 1.4rem; border-radius: 2px; }
+  .panel h3 { font-size: 1.125rem; margin-bottom: .8rem; }
+
+  /* ---------- results ---------- */
+  .studie { border-left: 3px solid var(--rule); padding-left: 1.1rem; }
+  .studie .ph { font-family: var(--mono); font-size: .8125rem; color: var(--ochre); }
+
+  /* ---------- story ---------- */
+  .gens { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+  .gen { border-top: 2px solid var(--ochre); padding-top: .8rem; }
+  .gen .who { font-family: var(--display); font-size: 1.1875rem; }
+  .gen .what { font-size: .875rem; color: var(--muted); }
+
+  /* ---------- forms ---------- */
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; align-items: start; }
+  .box { border: 1px solid var(--rule); background: var(--surface); padding: 1.5rem; border-radius: 2px; }
+  .box.lead { border-color: var(--ink); border-width: 1.5px; }
+  .box h3 { font-size: 1.375rem; margin-bottom: .6rem; }
+  .box > p { font-size: .9375rem; color: var(--muted); margin-bottom: 1rem; }
+  .field { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .field input {
+    flex: 1 1 11rem; font: inherit; padding: .65rem .8rem;
+    border: 1.5px solid var(--rule); border-radius: 3px;
+    background: var(--paper); color: var(--ink);
+  }
+  .field input:focus { outline: 2px solid var(--ochre); outline-offset: 1px; }
+  .fineprint { font-size: .8125rem; color: var(--muted); margin-top: .75rem; }
+
+  /* ---------- faq ---------- */
+  .faq { display: flex; flex-direction: column; margin-top: 1.75rem; border-top: 1px solid var(--rule); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.05rem 2rem 1.05rem 0;
+    font-family: var(--display); font-size: 1.125rem; position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: .25rem; top: 50%;
+    transform: translateY(-50%); font-family: var(--mono);
+    color: var(--ochre); font-size: 1.25rem;
+  }
+  details[open] summary::after { content: "–"; }
+  summary:focus-visible { outline: 2px solid var(--ochre); outline-offset: -2px; }
+  .answer { padding: 0 0 1.25rem; display: flex; flex-direction: column; gap: .75rem; font-size: .9875rem; }
+  .answer p { max-width: 44rem; }
+
+  footer { background: var(--surface-2); border-top: 1px solid var(--rule); padding-block: 2.5rem; font-size: .875rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+  .sitenav { display:flex; gap:.3rem 1.1rem; overflow-x:auto; white-space:nowrap; padding-block:.5rem; font-size:.8125rem; }
+  .sitenav a { text-decoration:none; opacity:.85; } .sitenav a:hover { opacity:1; text-decoration:underline; }
+  .protobar label { cursor:pointer; }
+  .note { display:none; background:#FFF3B8; color:#4A3B00; border-left:3px solid #D9A400; padding:.5rem .8rem; font-size:.8438rem; margin-top:1rem; max-width:44rem; font-family:var(--body); line-height:1.45; }
+  body.notes .note { display:block; }
+  .tag { display:inline-block; background:var(--ochre); color:#fff; font-weight:700; font-size:.875rem; padding:.15rem .7rem; border-radius:3px; }
+  .kampan { background:var(--pine); color:#fff; }
+  .kampan h1 { font-size:clamp(1.15rem,2.6vw,1.5rem); font-weight:500; opacity:.95; margin-bottom:1.75rem; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ad { background:var(--surface); color:var(--ink); border-radius:4px; padding:clamp(1.4rem,4vw,3rem); }
+  .ad .says { font-family:var(--display); font-size:clamp(1.6rem,4.6vw,2.9rem); line-height:1.15; margin:.9rem 0 .5rem; text-wrap:balance; }
+  .ad .point-line { font-family:var(--display); font-weight:600; color:var(--pine); font-size:clamp(1.7rem,4.9vw,3.1rem); line-height:1.15; text-wrap:balance; }
+  .ad .foot { margin-top:1.5rem; font-size:.875rem; color:var(--muted); }
+  .hero-ad { min-height:21rem; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  .hero-ad .btn { margin-top:1.6rem; }
+  .dots { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+  .dots button { font:inherit; font-size:.8438rem; padding:.45rem .8rem; border-radius:99px; border:1px solid rgba(255,255,255,.55); background:transparent; color:#fff; cursor:pointer; }
+  .dots button[aria-pressed=true] { background:#fff; color:var(--pine); font-weight:700; }
+  .dots button:focus-visible { outline:3px solid var(--ochre); outline-offset:2px; }
+  .prytile { background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--pine); padding:1.4rem; display:flex; flex-direction:column; gap:.6rem; align-items:flex-start; }
+  .prytile h3 { font-size:1.25rem; } .prytile h3 span { display:block; color:var(--pine); font-weight:600; margin-top:.25rem; }
+  .prytile p { font-size:.9688rem; color:var(--muted); } .prytile a.more { font-weight:700; color:var(--pine); }
+  .prytile .soon { font-size:.8125rem; color:var(--muted); font-style:italic; }
+  .points.two-up { grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); }
+  .art { max-width:42rem; } .art h2 { font-size:1.6rem; margin:2.2rem 0 .7rem; } .art p + p, .art ul, .art ul + p { margin-top:.8rem; }
+  .art .short { font-size:1.25rem; line-height:1.45; font-weight:600; margin-bottom:.9rem; }
+  a.back { color:#fff; font-weight:600; }
+
+  @font-face { font-family:"Comenia Sans"; src:url(https://www.h-mat.cz/fonts/comenia-sans/subset-ComeniaSans.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Comenia Sans"; src:url(https://www.h-mat.cz/fonts/comenia-sans/subset-ComeniaSansMedium.woff2) format("woff2"); font-weight:500 600; font-display:swap; }
+  @font-face { font-family:"Comenia Sans"; src:url(https://www.h-mat.cz/fonts/comenia-sans/subset-ComeniaSans-Bold.woff2) format("woff2"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Comenia Sans"; src:url(https://www.h-mat.cz/fonts/comenia-sans/ComeniaSans-Italic.woff2) format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+  :root { --paper:#fff; --surface:#fff; --surface-2:#F2F9FD; --ink:#111; --muted:#444B52; --grid:#D6EAF8; --rule:#D6E6F2; --ochre:#C60C30; --ochre-soft:#F9E3E8; --pine:#0076D5; --pine-soft:#F2F9FD; --yellow:#F9E300; --display:"Comenia Sans","Alegreya Sans",ui-sans-serif,system-ui,sans-serif; --body:"Comenia Sans","Alegreya Sans",ui-sans-serif,system-ui,sans-serif; }
+  h1,h2,h3,summary,.gen .who { font-weight:700; }
+  section + section { border-top:0; }
+  #pry,#porozumet,#skola,#pracujeme,#odkud { background:#F2F9FD; }
+  .protobar { background:#222; color:#fff; }
+  .topbar { background:#0076D5; color:#fff; } .topbar .wrap { padding-block:1.4rem 0; } .hlogo { width:8rem; height:auto; display:block; }
+  .kampan { background:#0076D5; position:relative; padding-block:2rem 4rem; }
+  .hero-row { display:grid; grid-template-columns:minmax(0,1fr) 15rem; gap:2rem; align-items:center; } .hero-row img { width:100%; height:auto; }
+  @media (max-width:800px) { .hero-row { grid-template-columns:1fr; } .hero-row img { display:none; } .hero-ad { min-height:15rem; } }
+  .protobar .sitenav { flex-wrap:nowrap; justify-content:flex-start; }
+  .ad { border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.18); position:relative; overflow:hidden; }
+  .ad::after { content:""; position:absolute; width:19rem; height:19rem; border-radius:50%; background:#F2F9FD; right:-6rem; bottom:-8rem; z-index:0; } .ad > * { position:relative; z-index:1; }
+  .ad .says { font-weight:500; font-size:clamp(1.5rem,3.7vw,2.5rem); } .ad .point-line { font-weight:700; font-size:clamp(1.65rem,4.1vw,2.8rem); }
+  .tag { background:var(--yellow); color:#111; }
+  .btn { border-radius:3px; border-color:#C60C30; } .btn-primary { background:#C60C30; color:#fff; } .btn-ghost { background:#F9E3E8; border-color:#F9E3E8; color:#C60C30; }
+  .btn:focus-visible,.dots button:focus-visible { outline-color:#F9E300; }
+  .prytile,.tile { border:0; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.14); } .tile { border:2px solid var(--yellow); } .tile:hover { border-color:#0076D5; }
+  .tile .sub,.subtitle { color:#0076D5; } .prytile a.more,.col a,.answer a,.art a:not(.btn) { color:#0076D5; text-decoration:underline; } .col a.btn-primary { color:#fff; text-decoration:none; } .col a.btn-ghost { color:#C60C30; text-decoration:none; } .col a.media-card { color:#111; text-decoration:none; }
+  .point { box-shadow:none; } .callout { background:#FFFBD1; border-left-color:var(--yellow); } .callout h3 { color:#111; }
+  ul.clean li::marker { color:#0076D5; } .media-card .play { background:#C60C30; }
+  .box.lead { border-color:#0076D5; } .field input { border-radius:3px; }
+  .reveal { background:#004F9F; color:#fff; } .reveal h3 { color:#fff; } .reveal strong { color:var(--yellow); }
+  .cell { font-family:var(--body); font-weight:700; border-color:#111; border-radius:0; } .cell.fixed { background:#fff; border-color:#111; color:#111; } .cell.ok { background:#FFFBD1; border-color:#111; color:#111; } .pyr,.pyr-row { gap:0; } .pyr-row .cell + .cell { margin-left:-1.5px; } .pyr-row + .pyr-row { margin-top:-1.5px; }
+  #zkuste .wrap { position:relative; } .brouk { position:absolute; right:20px; top:-2.5rem; width:8rem; } @media (max-width:800px) { .brouk { display:none; } }
+  footer { background:#004F9F; color:#fff; border-top:0; }
+.intro-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}.intro-row .col{max-width:none}.photo-ph{margin:0;aspect-ratio:4/3;border:2px dashed var(--rule);border-radius:12px;background:var(--pine-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;color:var(--muted);text-align:center;padding:1rem}.photo-ph span{font-weight:700;font-size:1.1rem;color:var(--pine)}@media (max-width:800px){.intro-row{grid-template-columns:1fr;gap:1.5rem}}
+</style></head><body>
+<div class="topbar"><div class="wrap"><svg class="hlogo" role="img" aria-label="H-mat" viewBox="0 0 119 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+									<path d="M46.1466 1.52201V20.478H27.1896V1.52201H46.1466ZM47.6686 0H25.6676V22H47.6686V0Z"></path>
+									<path d="M44.3242 9.01685V12.9602H29.0349V9.01685H44.3242Z"></path>
+									<path d="M4.86583 22H0V0H4.86583V8.69392H13.6751V0H18.5409V22H13.6751V12.7987H4.86583V22Z"></path>
+									<path d="M59.9389 7.51782L58.6935 22H54.1042L56.5027 0H61.83L66.9497 16.0964L72.0464 0H77.3737L79.7721 22H75.1828L73.9375 7.49476L69.279 22H64.5513L59.9389 7.51782Z"></path>
+									<path d="M87.8886 17.5031L86.3896 22H81.5235L89.526 0H94.4382L102.441 22H97.2518L95.7297 17.5031H87.8886ZM94.346 13.3983L91.8092 5.83438L89.2723 13.3983H94.346Z"></path>
+									<path d="M112.288 22H107.423V4.10482H100.712V0H118.999V4.10482H112.288V22Z"></path>
+								</svg></div></div><section id="uvod" class="kampan"><div class="wrap"><h1 class="sr">Prý… Co se povídá o Hejného metodě a co za tím je</h1>
+<div class="hero-row"><div class="ad hero-ad" id="heroad" aria-live="off"><div class="says" id="hs">„Učitelka jim neopravuje chyby!“</div><div class="point-line" id="hp">– Protože na ně přijdou samy.</div><a class="btn btn-primary" id="hb" href="chyby.html">Co za tím je?</a></div><img src="obrazky/holka.svg" alt=""></div>
+<div class="dots" id="dots"><button type="button" aria-pressed="true" data-i="0">Chyby</button><button type="button" aria-pressed="false" data-i="1">Autobus</button><button type="button" aria-pressed="false" data-i="2">Mám VŠ</button><button type="button" aria-pressed="false" data-i="3">Vzorečky</button><button type="button" aria-pressed="false" data-i="4">Neporadí</button></div></div></section><section id="pry" class=""><div class="wrap"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Pět věcí, které jste o Hejného metodě možná slyšeli</h2><div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))"><div class="prytile" id="pry-1"><h3>„Učitelka jim neopravuje chyby!“<span>– Protože na ně přijdou samy.</span></h3><p>Učitelka chybu často neoznačí hned, aby dětem nevzala příležitost ji najít. Dá jim čas, otázku nebo doplňující úlohu. Chybu pak opraví samy nebo se spolužáky.</p><a class="more" href="chyby.html">Co za tím je? →</a></div><div class="prytile" id="pry-2"><h3>„Hodinu jezdili autobusem!“<span>– A počítali celou cestu.</span></h3><p>Děti sledují, kolik lidí na zastávkách nastoupilo a vystoupilo. Přitom spočítají desítky příkladů na sčítání a odčítání. Ve stejném prostředí pak řeší i náročnější úlohy.</p><a class="more" href="autobus.html">Co za tím je? →</a></div><div class="prytile" id="pry-3"><h3>„Mám VŠ a tuhle matiku nechápu!“<span>– Tak mi ji vysvětluje moje dítě.</span></h3><p>Úlohy vypadají jinak, než na co jste zvyklí, a bez souvislostí z hodiny jim dospělý často nerozumí. Nechte si je od dítěte vysvětlit. Pomůže to vám oběma: vy pochopíte, co dělají ve škole, a dítě si ověří, že tomu rozumí.</p><a class="more" href="nechapu.html">Co za tím je? →</a></div><div class="prytile" id="pry-4"><h3>„Neučí se vzorečky nazpaměť!“<span>– Protože umí přijít na to, odkud se vzaly.</span></h3><p>Postup si děti odvodí z úloh, na kterých vidí, proč funguje. Když ho zapomenou, umí na něj přijít znovu. To se hodí ve chvíli, kdy je učiva tolik, že paměť nestačí.</p><a class="more" href="vzorecky.html">Co za tím je? →</a></div><div class="prytile" id="pry-5"><h3>„Ten učitel jim ani neporadí!“<span>– Naučí je poradit si.</span></h3><p>Místo hotového návodu dá učitel dětem úlohu a otázky, které je navedou. Na řešení přicházejí společně, a když je potřeba, učitel věci pojmenuje nebo objasní. Naučí se tak poradit si i s úlohou, kterou předtím neviděly.</p><a class="more" href="neporadi.html">Co za tím je? →</a></div></div></div></section><section id="rodice" class=""><div class="wrap"><div class="intro-row"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">50 let pomáháme učitelům učit matematiku tak, aby jí děti rozuměly.</h2><p class="hero-intro">Vybíráte pro dítě školu, slyšíte o Hejného metodě a nejste si jisti, co to pro vás a vaše dítě bude znamenat?</p><p class="hero-intro">Hejného metoda je způsob výuky matematiky, ve kterém děti na postupy přicházejí řešením úloh a společnou diskusí. Ukážeme vám, co se v hodinách děje a co to dítěti dává v matematice i mimo ni, ať se můžete rozhodnout sami.</p><div class="cta-row"><button type="button" class="btn btn-ghost" id="brozura-open">Stáhnout brožuru pro rodiče (PDF)</button></div></div><div class="video-wrap"><p class="video-hint">Nevíte, co je Hejného metoda? Pusťte si video <span aria-hidden="true">↓</span></p><figure class="photo-ph" role="img" aria-label="Místo pro video"><span>▶ Video: Co je Hejného metoda</span><small>Do doby, než bude video hotové, zde zůstane ilustrační foto</small></figure></div></div></div></section><section id="situace" class=""><div class="wrap"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Vyberte si, čím chcete s Hejného metodou začít</h2><div class="tiles"><a class="tile" href="#porozumet"><h3>Chci porozumět</h3><span class="sub">Co se v těch hodinách děje</span><p>Zjistěte, proč děti skládají, krokují a diskutují o řešení, kde je v tom matematika a co si odnesou kromě ní.</p></a><a class="tile" href="#pomoci"><h3>Chci pomoci</h3><span class="sub">Co mám a nemám dělat doma</span><p>Dítě nad úkolem tápe a vy taky. S touhle situací se na nás rodiče obracejí často.</p></a><a class="tile" href="#skola"><h3>Chci se zorientovat</h3><span class="sub">Jak to vypadá u nás ve škole</span><p>Čeho si všímat a jak se zeptat, když vám něco není jasné.</p></a></div><p class="after-tiles">Nebo se rovnou <a href="#">připojte na nejbližší webinář pro rodiče</a> <span aria-hidden="true">→</span></p></div></section><section id="porozumet" class="pillar"><div class="wrap"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Jak vypadá hodina matematiky podle Hejného metody</h2><p class="lede"><strong style="color:var(--ink)">Děti nedostanou hotový postup. Přicházejí na něj společně.</strong></p><p>Učitel předkládá úlohy a klade otázky. Děti zkoušejí, porovnávají svá řešení a vysvětlují si je. Pojem nebo pravidlo učitel pojmenuje ve chvíli, kdy k němu třída dojde.</p><p>Na všechno nemusí přijít každé dítě samo. Ve třídě jich sedí víc a řešení se rodí v diskusi.</p><p>Zvenku to může vypadat jako hra. Má ale strukturu a jde v ní o to, aby děti matematice rozuměly.</p></div><div class="points four"><div class="point"><h3>Známá prostředí</h3><p>Autobus, krokování, pavučiny, děda Lesoň: situace, ke kterým se děti roky vracejí a které jsou postupně náročnější.</p></div><div class="point"><h3>Počítání uvnitř úloh</h3><p>Děti řeší velké množství různých úloh a početní spoje si přitom upevňují.</p></div><div class="point"><h3>Práce s chybou</h3><p>Učitel dětem dá prostor chybu najít a opravit. Při tom se vysvětluje a přemýšlí nahlas.</p></div><div class="point"><h3>Každý na své úrovni</h3><p>Jedna úloha může mít víc úrovní. V téže hodině tak pracuje dítě, které potřebuje víc času, i to, které chce těžší úkol.</p></div></div><div class="col stack" style="margin-top:1.75rem"><div class="callout"><h3>Matematikou to nekončí</h3><p>Děti se učí říct svůj názor, vyslechnout jiný, obhájit řešení a uznat, že měl pravdu někdo další. Matematika se k tomu hodí dobře: výsledek jde ověřit.</p></div><a class="media-card" href="https://www.youtube.com/watch?v=gZ8MN6fFRIY"><span class="play" aria-hidden="true">▶</span><span><strong>Hejného metoda v první třídě: co čeká děti i rodiče</strong><span>Podcast</span></span></a></div></div></section><section id="pomoci" class="pillar"><div class="wrap"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Jak doma pracovat s dítětem, které se učí podle Hejného metody</h2><div class="callout"><h3>Nechte si vysvětlovat.</h3><p>Když dítěti ukážete hotový postup, připravíte ho o příležitost na něj přijít.</p></div><p>Osvědčilo se nám říct:</p><ul class="clean"><li><strong>„Ukaž mi, jak jste to ve škole řešili.“</strong> Dítě, které vám postup vysvětlí, si ho samo lépe srovná.</li><li><strong>„A proč to tak je?“</strong></li><li><strong>„Co kdybys to zkusil/a jinak?“</strong> Když se zasekne.</li><li><strong>„Já to taky nevím. Zkusíme to spolu?“</strong></li></ul></div><div class="points three"><div class="point"><h3>Když si s úkolem neví rady</h3><p>Nemusíte ho řešit za něj. Povzbuďte dítě, ať druhý den řekne, čemu nerozumělo. Často úlohu vyřeší se spolužáky. Když se to opakuje, ozvěte se učiteli či učitelce.</p></div><div class="point"><h3>Když chybělo ve škole</h3><p>Nechte ho zeptat se, v jakém prostředí třída pracovala, a pak si o tom povídejte. Když to nestačí, zeptejte se i vy.</p></div><div class="point"><h3>Když přinese špatnou známku</h3><p>Zajímejte se, co je za ní. Pokud má dítě dlouhodobě pocit, že se zhoršuje, mluvte o tom se školou.</p></div></div><p class="col" style="margin-top:1.5rem"><strong>Tip: Hraje vaše dítě rádo na tabletu?</strong> Na Hejného metodě je založena česká vzdělávací hra <a href="https://matemag.cz/">Matemág</a>. Děti od 5 do 9 let v ní pomáhají hrdinům překonávat překážky a zároveň procvičují své matematické myšlení.</p></div></section><section id="skola" class="pillar"><div class="wrap"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Jak to vypadá u nás ve škole</h2><p>Hejného metoda stojí na učiteli. Někde podle ní probíhá celá výuka, jinde učitel používá jen některé úlohy nebo principy a kombinuje je s jiným přístupem. Proto se může hodina ve dvou školách lišit.</p></div><div class="two"><div class="panel"><h3>Čeho si můžete všímat</h3><ul class="clean"><li><strong>Děti spolu mluví</strong> o postupech a řešení.</li><li><strong>K chybám se vracejí</strong> a zjišťují, odkud se vzaly.</li><li><strong>Pracují s pomůckami:</strong> krychlemi, dřívky, krokovacím pásem.</li><li><strong>Ne všichni řeší totéž.</strong></li><li><strong>Dítě doma vypráví, co ve škole řešili.</strong> Občas může říct, že se nudilo, nemělo by to ale být pravidlem.</li></ul></div><div class="panel"><h3>Na co se můžete zeptat</h3><ul class="clean"><li>Jak u vás vypadá běžná hodina matematiky?</li><li>Jak pracujete s chybou?</li><li>Podle čeho poznáte, že se dítěti daří?</li><li>Co se vám na metodě líbí a jaké s ní máte zkušenosti?</li></ul></div></div><div class="col stack" style="margin-top:1.75rem"><div class="callout"><h3>Kdy se ozvat</h3><p>Z jediné hodiny nebo stránky sešitu závěr dělat nejde, učitel může nový přístup teprve zkoušet. Ozvěte se, když má dítě z matematiky dlouhodobě strach nebo říká, že mu nejde. Nejdřív ho podpořte, aby se ozvalo samo, pak si promluvte s učitelem či učitelkou. To ostatně platí u jakékoli metody.</p></div></div></div></section><section id="zkuste" class="gridpaper"><div class="wrap"><img class="brouk" src="obrazky/brouk-lupa.svg" alt=""><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Zkuste si Hejného metodu na vlastní kůži. Zabere to minutu.</h2><p class="lede">Schválně vám nic nevysvětlíme, v tom je ten vtip.</p></div><div class="pyr-grid"><div class="pyr-card"><p class="cap">Takhle to vypadá vyřešené.</p><div class="pyr" id="pyr-demo"></div></div><div class="pyr-card"><p class="cap">A teď vy. Doplňte prázdná políčka.</p><div class="pyr" id="pyr-1"></div><p class="pyr-status" id="status-1" role="status"></p></div><div class="pyr-card" id="card-2" hidden><p class="cap">Teď zkuste těžší. Co může být vlevo a vpravo?</p><div class="pyr" id="pyr-2"></div><p class="pyr-status" id="status-2" role="status"></p></div></div><div class="col"><div class="reveal" id="reveal" hidden><h3>Přišli jste na to sami.</h3><p>Nikdo vám neřekl pravidlo. Vyčetli jste ho ze situace a cestou spočítali tři příklady. Na tomhle principu pracují i děti.</p><p>Vedle vás čeká těžší úloha. Správných řešení je víc. Právě nad takovou úlohou se ve třídě začne diskutovat.</p></div></div></div></section><section id="pracujeme" class=""><div class="wrap"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Pomáháme učitelům, aby metodu uměli co nejlépe</h2><p class="lede">Hejného metoda stojí na učiteli. Proto podporujeme ty, kdo ji chtějí používat.</p></div><div class="points three"><div class="point"><h3>Semináře a letní školy</h3><p>Prošlo jimi přes 1 500 učitelů a mnozí se vracejí.</p></div><div class="point"><h3>Mentoring přímo ve škole</h3><p>Lektor je v hodinách s učitelem a pak s ním mluví o tom, co se dělo.</p></div><div class="point"><h3>Kompetenční rámec a nástroje pro mentory</h3><p>Vzniká popis toho, co má učitel Hejného metody umět. Cílem je mít mentora v každém kraji pro každý stupeň.</p></div></div><div class="col stack" style="margin-top:2rem"><h3 style="font-size:1.35rem">Co brání tomu, aby podpory bylo víc</h3><p>Do škol přijedeme, když si nás objednají. Na školy, které na mentoring nemají peníze, se nedostaneme. Jsme nezisková organizace a z vlastních příjmů další školení nepokryjeme.</p><p><strong>Vybrané peníze proto jdou na mentoring pro školy, které by si ho nemohly dovolit, a na dokončení nástrojů pro mentory.</strong></p><div class="cta-row"><a class="btn btn-primary" href="#podpora">Podpořit vzdělávání učitelů na Darujme.cz</a></div><p class="donor-note">Jako poděkování vám za dar od 500 Kč pošleme záznamy webinářů pro rodiče.</p></div></div></section><section id="vysledky" class=""><div class="wrap"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Funguje to? Výzkumy říkají, že ano.</h2><p class="lede">Hejného metodu opakovaně zkoumaly Česká školní inspekce, ministerstvo školství i vědci z Univerzity Karlovy. Tady jsou odpovědi na otázky, které si rodiče kladou nejčastěji.</p></div><div class="points" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))"><div class="point"><h3>Bude mít dítě dobré výsledky?</h3><p>Ano. V mezinárodním testování TIMSS vycházejí čtvrťáci z Hejného výuky opakovaně lépe než ostatní, v letech 2015, 2019 i 2023. Ze srovnávaných způsobů výuky vychází Hejného metoda nejlépe.</p></div><div class="point"><h3>Naučí se pořádně počítat?</h3><p>Ano. Výzkumníci tuhle obavu ověřovali přímo na početních úlohách: děti z Hejného výuky počítají stejně dobře jako ostatní. Navíc lépe rozumí tomu, co počítají.</p></div><div class="point"><h3>Bude se ve třídě cítit dobře?</h3><p>Ve třídách s Hejného metodou se děti méně srovnávají mezi sebou, víc si pomáhají a klima je tam příznivější.</p></div><div class="point"><h3>Co když doma nemáme čas mu s matikou pomáhat?</h3><p>Metoda pomáhá všem dětem a nejvíc těm, které to mají doma těžší. Rozdíl ve výsledcích je u nich největší.</p></div></div><div class="col stack" style="margin-top:1.75rem"><p><a href="https://www.h-mat.cz/zkusenosti">Všechny výzkumy a studie →</a></p></div></div></section><section id="odkud" class=""><div class="wrap"><div class="col stack"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Jedna myšlenka, tři generace</h2><p><strong>Vít Hejný</strong> si už ve 40. letech minulého století všímal, že si žáci radši pamatují vzoreček, než aby úloze porozuměli. Začal učit tak, aby na řešení přicházeli sami.</p><p>Jeho syn <strong>Milan</strong> jeho myšlenky v 80. letech s kolegy ověřil v několika třídách a pomohl je rozšířit do dalších škol.</p><p>Dnes se metoda, částečně nebo plně, učí nejméně na <strong>800 školách</strong>.</p><p>Milan Hejný letos oslavil 90 let. Na učebnicích pro druhý stupeň pracují jeho vnoučata <strong>Anna</strong> a <strong>Ivan</strong>.</p></div></div></section><section id="podpora" class=""><div class="wrap"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Zůstaňme v kontaktu</h2><div class="points three"><div class="point"><h3>Poradna pro rodiče</h3><p>Nevíte si rady s domácím úkolem, nebo vás na metodě něco znejisťuje? Napište nám, rádi poradíme. <a href="#">Zeptat se v poradně</a></p></div><div class="point"><h3>Podcast Krokování</h3><p>Rozhovory o tom, jak se matematika učí. <a href="#">Všechny díly pro rodiče</a></p></div><div class="point"><h3>Webináře pro rodiče</h3><p>Seznámení s metodou včetně záznamu. <a href="#">Přehled webinářů</a></p></div></div><div class="duo"><div class="box lead"><h3>Zůstaňte v obraze</h3><p>Připravujeme newsletter pro rodiče a dáme vám vědět o termínech webinářů. Píšeme, jen když máme co říct.</p><form class="field" onsubmit="return false"><input type="email" placeholder="E-mail" aria-label="E-mail"><button class="btn btn-primary" type="submit">Chci dostávat novinky</button></form></div><div class="box"><h3>Podpořte vzdělávání učitelů</h3><p>Peníze půjdou na mentoring, vzdělávání a nástroje, které učitelům pomůžou zjistit, v čem se zlepšit. Jako poděkování vám za dar od 500 Kč pošleme záznamy webinářů pro rodiče. Dar nad 1 000 Kč si můžete odečíst z daní, potvrzení vám vystavíme.</p><a class="btn btn-ghost" href="#podpora">Přispět</a></div></div></div></section><section id="faq" class=""><div class="wrap"><h2 style="font-size:clamp(1.6rem,3.6vw,2.25rem)">Na co se rodiče ptají nejčastěji</h2><div class="faq"><details open><summary>Umí děti počítat a násobilku?</summary><div class="answer"><p>Děti řeší velké množství různých úloh a početní spoje i násobilku si při nich osvojují. Rychlost může přijít později. Když si spoj nevybaví, dokážou si ho dopočítat a násobilku si pak procvičují i na rychlost.</p></div></details><details><summary>Nerozumím zadání úkolu. Jak mám pomoct?</summary><div class="answer"><p>Nechte si ho od dítěte vysvětlit. Když si neví rady, povzbuďte ho, ať to druhý den řekne ve škole. Často úlohu vyřeší se spolužáky. Když se to opakuje, ozvěte se učiteli či učitelce. <a href='nechapu.html'>Mám VŠ a tuhle matiku nechápu! Co za tím je?</a></p></div></details><details><summary>Zvládne dítě přijímačky?</summary><div class="answer"><p>Velký nezávislý výzkum, který by výsledky žáků z Hejného metody u přijímaček srovnával, neznáme. Část typů úloh je dobré si před zkouškou projít, bez ohledu na to, jak se dítě matematiku učilo. Podrobněji v článku pro Učitelský měsíčník.</p></div></details><details><summary>Jak poznám, co dítě umí, když se neznámkuje a chyby se neškrtají?</summary><div class="answer"><p>Zeptejte se učitele či učitelky, jak s chybami pracují a podle čeho poznají, že se dítěti daří. <a href='chyby.html'>Učitelka jim neopravuje chyby! Co za tím je?</a></p></div></details><details><summary>Počítá pomaleji než sousedovic dítě. Mám to doma trénovat?</summary><div class="answer"><p>V prvních letech jde hlavně o to, aby dítě vědělo, co dělá a proč. Pomalejší počítání na začátku se může objevit. Pokud vás tempo trápí, poraďte se s učitelem či učitelkou.</p></div></details><details><summary>Co když přestoupíme na školu, kde se Hejného metoda neučí?</summary><div class="answer"><p>Změna školy je náročná, ať se dítě učí jakkoli. Děti se učí totéž co jinde, jen jinou cestou. Pomáhá promluvit s novým učitelem předem a dát dítěti čas.</p></div></details><details><summary>Hodí se pro děti s dyskalkulií, ADHD nebo pro nadané?</summary><div class="answer"><p>Úlohy mají různé úrovně a učebnice počítají i s náročnějšími úkoly. U dětí s dyskalkulií je potřeba citlivě sledovat, kde potřebují podporu. Poraďte se s učitelem či učitelkou a s poradnou.</p></div></details><details><summary>Končí metoda prvním stupněm?</summary><div class="answer"><p>Nekončí. Učebnice pro druhý stupeň pokračují i k algebře a abstrakci.</p></div></details><details><summary>Jak zjistím, jestli se u nás učí Hejného metodou?</summary><div class="answer"><p>Jednoduchý způsob, jak to ověřit předem, dnes neexistuje a pracujeme na tom. Pomůže vám <a href='#skola'>Chci se zorientovat</a>.</p></div></details><details><summary>Dítě přineslo pětku a přestalo ho to bavit. Co s tím?</summary><div class="answer"><p>Zjistěte, co za ní je: jestli něčemu nerozumí, nebo ho zaskočilo známkování. Jedna známka neříká nic o tom, jestli „na matiku je“.</p></div></details><details><summary>Jak poznám předem, že dítěti metoda nebude vyhovovat?</summary><div class="answer"><p>Předem se to říct nedá. Hodně záleží na učiteli, i proto se na něj ptejte.</p></div></details></div></div></section><footer><div class="wrap">H-mat, z. ú. · prototyp k připomínkám</div></footer>
+<script>var H=[["Učitelka jim neopravuje chyby!", "Protože na ně přijdou samy.", "chyby.html"], ["Hodinu jezdili autobusem!", "A počítali celou cestu.", "autobus.html"], ["Mám VŠ a tuhle matiku nechápu!", "Tak mi ji vysvětluje moje dítě.", "nechapu.html"], ["Neučí se vzorečky nazpaměť!", "Protože umí přijít na to, odkud se vzaly.", "vzorecky.html"], ["Ten učitel jim ani neporadí!", "Naučí je poradit si.", "neporadi.html"]];
+var cur=0,auto=true,btns=[].slice.call(document.querySelectorAll('#dots button'));
+function show(i){cur=i;document.getElementById('hs').textContent='„'+H[i][0]+'“';document.getElementById('hp').textContent='– '+H[i][1];document.getElementById('hb').href=H[i][2];btns.forEach(function(x,k){x.setAttribute('aria-pressed',k===i)})}
+btns.forEach(function(x){x.addEventListener('click',function(){auto=false;show(+x.dataset.i)})});
+['mouseenter','focusin','touchstart'].forEach(function(e){document.getElementById('heroad').addEventListener(e,function(){auto=false},{passive:true})});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(auto)show((cur+1)%H.length)},7000);
+function buildPyramid(host, rows, opts) {
+    host.innerHTML = '';
+    var inputs = [];
+    rows.forEach(function (row, r) {
+      var el = document.createElement('div');
+      el.className = 'pyr-row';
+      row.forEach(function (val, c) {
+        var input = document.createElement('input');
+        input.className = 'cell';
+        input.type = 'text';
+        input.inputMode = 'numeric';
+        input.id = opts.idPrefix + '-' + r + '-' + c;
+        input.setAttribute('aria-label', 'Patro ' + (r + 1) + ', políčko ' + (c + 1));
+        if (val !== null) {
+          input.value = val;
+          input.readOnly = true;
+          input.classList.add('fixed');
+          input.tabIndex = -1;
+        } else {
+          input.addEventListener('input', opts.onChange);
+        }
+        inputs.push({ el: input, r: r, c: c });
+        el.appendChild(input);
+      });
+      host.appendChild(el);
+    });
+    return inputs;
+  }
+
+  function readValue(inputs, r, c) {
+    var found = inputs.find(function (i) { return i.r === r && i.c === c; });
+    if (!found) return null;
+    var raw = found.el.value.trim();
+    if (raw === '') return null;
+    var n = Number(raw);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  /* Solved when every cell is filled and each parent equals the sum
+     of the two cells beneath it. Works for any pyramid height. */
+  function isSolved(inputs, rowSizes) {
+    for (var r = 0; r < rowSizes.length; r++) {
+      for (var c = 0; c < rowSizes[r]; c++) {
+        var v = readValue(inputs, r, c);
+        if (v === null || Number.isNaN(v)) return false;
+        if (r > 0) {
+          var left = readValue(inputs, r - 1, c);
+          var right = readValue(inputs, r - 1, c + 1);
+          if (left === null || right === null) return false;
+          if (v !== left + right) return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function markSolved(inputs) {
+    inputs.forEach(function (i) {
+      if (!i.el.classList.contains('fixed')) i.el.classList.add('ok');
+    });
+  }
+
+
+var reveal=document.getElementById('reveal'),card2=document.getElementById('card-2');
+buildPyramid(document.getElementById('pyr-demo'),[[2,3,4],[5,7],[12]],{idPrefix:'demo',onChange:function(){}});
+var p1=buildPyramid(document.getElementById('pyr-1'),[[3,1,6],[null,null],[null]],{idPrefix:'p1',onChange:function(){var ok=isSolved(p1,[3,2,1]);document.getElementById('status-1').textContent=ok?'Sedí to.':'';if(ok){markSolved(p1);reveal.hidden=false;card2.hidden=false}}});
+var p2=buildPyramid(document.getElementById('pyr-2'),[[null,3,null],[null,null],[12]],{idPrefix:'p2',onChange:function(){var ok=isSolved(p2,[3,2,1]);document.getElementById('status-2').textContent=ok?'Taky sedí. A není to jediná možnost.':'';if(ok)markSolved(p2)}});</script><dialog id="brozura" aria-labelledby="brozura-h" style="max-width:32rem;border:1px solid var(--rule);border-radius:4px;padding:1.6rem;color:var(--ink)"><form method="dialog" id="brozura-form" class="stack"><h3 id="brozura-h" style="font-family:var(--display);font-size:1.35rem;margin:0">Na jaký e-mail vám můžeme brožuru obratem poslat?</h3><div class="field"><input type="email" required placeholder="E-mail" aria-label="E-mail" style="flex:1;padding:.7rem;border:1.5px solid var(--ink)"><button class="btn btn-primary" type="submit">Poslat brožuru</button></div><p style="font-size:.9375rem;color:var(--muted)">Brožuru vám pošleme hned. Občas vám napíšeme i o webinářích pro rodiče, odhlásit se můžete kdykoli.</p><label style="font-size:.875rem;display:flex;gap:.5rem;align-items:flex-start"><input type="checkbox" required> Souhlasím se zasíláním e-mailů od H-matu a se <a href="#">zpracováním osobních údajů</a>.</label><p id="brozura-ok" hidden style="font-weight:600;color:var(--pine)">Děkujeme, brožura je na cestě do vaší schránky.</p><button type="button" class="btn btn-ghost" id="brozura-close" style="align-self:flex-start">Zavřít</button></form></dialog>
+<script>(function(){var d=document.getElementById('brozura');document.getElementById('brozura-open').onclick=function(){d.showModal()};document.getElementById('brozura-close').onclick=function(){d.close()};document.getElementById('brozura-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('brozura-ok').hidden=false;});})();</script>
+</body></html>
