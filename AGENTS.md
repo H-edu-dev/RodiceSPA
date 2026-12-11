@@ -31,6 +31,8 @@ Plain HTML files, no build step, no frameworks, no package manager. Open a file 
 | `vzorecky.html` | Subpage for „Neučí se vzorečky nazpaměť!“ |
 | `neporadi.html` | Subpage for „Ten učitel jim ani neporadí!“ |
 | `obrazky/` | Images (SVG illustrations: `holka.svg`, `brouk-lupa.svg`). |
+| `obrazky/ikona/` | Favicon files (taken from h-mat.cz). Every page links them in `<head>`; copy those `<link>` lines into new pages. |
+| `CNAME` | Custom domain for GitHub Pages (`rodice.h-mat.cz`). Don't edit or delete. |
 | `brana.js` | Password wall shown before the site is public (see below). |
 
 ### Password wall (`brana.js`)
