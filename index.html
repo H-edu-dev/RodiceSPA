@@ -288,13 +288,13 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 .tab:focus-visible { z-index: 2; }
 @media (max-width: 719px) { .tab { padding: .9rem .6rem 1rem; } .tab h3 { font-size: 1.05rem; line-height: 1.15; } .tab .sub { display: none; } .tabs { margin-top: 2rem; } }
 .panel-band { position: relative; background: var(--tint-15); }
-.panel { padding-block: 4.5rem 5rem; }
-.panel > .wrap > .cta-band { margin-top: 4rem; }
+.panel { padding-block: 2.5rem 5rem; }
 .panel[hidden] { display: none; }
 .panel-grid { display: grid; gap: 3rem; }
 @media (min-width: 960px) { .panel-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; align-items: start; } }
-.panel h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.3px; }
-.panel-title { max-width: none; margin-bottom: 3rem; }
+.panel-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; margin-bottom: 2.5rem; }
+.panel-title { max-width: 36ch; color: var(--primary); font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.3px; }
+.panel-heading img { height: clamp(6.75rem, 11vw, 9.5rem); width: auto; }
 .panel .lead { margin-top: 0; }
 .panel .body { margin-top: 1.75rem; }
 .steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 0; }
@@ -497,7 +497,6 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 #skola .checks li { padding-left: 2.1rem; font-size: 1.0625rem; line-height: 1.5; }
 #skola .checks li::before, #skola .sblock.ask .checks li::before { left: 0; top: .2em; width: 1.2rem; height: 1.2rem; border: 0; border-radius: 0; box-shadow: none; transform: none; background: var(--primary); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.5l4.2 4.2L16.5 5.5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.5l4.2 4.2L16.5 5.5'/%3E%3C/svg%3E") center/contain no-repeat; }
 #skola .sblock.ask .checks li::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h12M10.5 4.5L16 10l-5.5 5.5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h12M10.5 4.5L16 10l-5.5 5.5'/%3E%3C/svg%3E"); }
-.panel-title { color: var(--primary) !important; margin-bottom: 4rem !important; }
 .final-grid { align-items: stretch; }
 .contacts { gap: 2rem; align-content: space-between; }
 .news { display: flex; flex-direction: column; justify-content: flex-start; }
@@ -604,8 +603,10 @@ body.drawer-lock { overflow: hidden; }
   .cta-band { margin-top: 2.25rem; }
   .tab, .tab[aria-selected="true"] { padding: .85rem .5rem; min-height: 4.25rem; align-items: center; justify-content: center; text-align: center; }
   .tab h3 { font-size: 1rem; }
-  .panel { padding-block: 2.5rem 3.25rem; }
-  .panel-title { margin-bottom: 2rem !important; font-size: 1.75rem; }
+  .panel { padding-block: 2rem 3.25rem; }
+  .panel-heading { gap: .875rem; margin-bottom: 2rem; }
+  .panel-title { font-size: clamp(1.3rem, 6vw, 1.75rem); }
+  .panel-heading img { height: clamp(4rem, 20vw, 6.5rem); align-self: start; }
   .story li::before { left: 6px; }
   .story li { padding-top: 2.25rem; }
   .give .btn { font-size: 1.05rem; padding: 1.1rem 1rem; gap: .75rem; }
@@ -786,7 +787,10 @@ body.drawer-lock { overflow: hidden; }
   <div class="panel-band">
     <div class="panel" id="porozumet" role="tabpanel" aria-labelledby="t-porozumet">
       <div class="wrap">
-        <h2 class="panel-title">Jak vypadá hodina matematiky podle Hejného metody</h2>
+        <div class="panel-heading">
+          <h2 class="panel-title">Jak vypadá hodina matematiky podle Hejného metody</h2>
+          <img src="assets/ilustrace/holka-kruh-5.svg" alt="" width="374" height="312">
+        </div>
         <div class="panel-grid">
           <div>
             <p class="lead">Děti nedostanou hotový postup. Přicházejí na něj společně.</p>
@@ -805,13 +809,15 @@ body.drawer-lock { overflow: hidden; }
             <li><div><h3>Matematikou to nekončí</h3><p>Děti se učí říct svůj názor, vyslechnout jiný, obhájit řešení a uznat, že měl pravdu někdo další. Matematika se k tomu hodí dobře: výsledek jde ověřit.</p></div></li>
           </ol>
         </div>
-                <div class="cta-band"><a class="btn btn-primary btn-xl" href="#kontakt">Připojit se na webinář pro rodiče</a><a class="dl" href="#" download>Stáhnout brožuru pro rodiče (PDF)</a></div>
       </div>
     </div>
 
     <div class="panel" id="pomoci" role="tabpanel" aria-labelledby="t-pomoci" hidden>
       <div class="wrap">
-        <h2 class="panel-title">Jak doma pracovat s dítětem, které se učí podle Hejného metody</h2>
+        <div class="panel-heading">
+          <h2 class="panel-title">Jak doma pracovat s&nbsp;dítětem, které se učí podle Hejného metody</h2>
+          <img src="assets/ilustrace/kluk-kruh.svg" alt="" width="300" height="300">
+        </div>
         <div class="panel-grid">
           <div class="help-lead">
             <h3>Nechte si vysvětlovat.</h3>
@@ -840,7 +846,10 @@ body.drawer-lock { overflow: hidden; }
 
     <div class="panel" id="skola" role="tabpanel" aria-labelledby="t-skola" hidden>
       <div class="wrap">
-        <h2 class="panel-title">Jak to vypadá u nás ve škole</h2>
+        <div class="panel-heading">
+          <h2 class="panel-title">Jak to vypadá u&nbsp;nás ve škole</h2>
+          <img src="assets/ilustrace/skola.svg" alt="" width="344" height="312">
+        </div>
         <div class="panel-grid">
           <div class="help-lead">
             <h3>Hejného metoda stojí na učiteli.</h3>
