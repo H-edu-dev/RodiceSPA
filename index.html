@@ -372,6 +372,8 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 .more-link .ico { transform: rotate(-30deg); }
 
 /* ===== FAQ ===== */
+.faq-art { display: none; }
+@media (min-width: 960px) { .faq-art { display: block; width: min(78%, 16rem); height: auto; margin: 2.5rem auto 0; } }
 .faq-grid { display: grid; gap: 2.5rem; }
 @media (min-width: 960px) { .faq-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 5rem; align-items: start; } .faq-grid .stick { position: sticky; top: calc(var(--bar) + 2rem); } }
 .fq { border-bottom: 1px solid var(--line-blue); }
@@ -942,7 +944,9 @@ body.drawer-lock { overflow: hidden; }
 <!-- ===================== FAQ ===================== -->
 <section class="sec tint" id="faq" aria-labelledby="faq-title" style="padding-block:clamp(4.5rem,7vw,6.5rem)">
   <div class="wrap faq-grid">
-    <div class="stick"><h2 class="h2" id="faq-title">Na co se rodiče ptají nejčastěji</h2></div>
+    <div class="stick"><h2 class="h2" id="faq-title">Na co se rodiče ptají nejčastěji</h2>
+      <img class="faq-art" src="assets/ilustrace/faq-deti.svg" width="137" height="98" alt="" loading="lazy">
+    </div>
     <div class="faq">
       <div class="fq" data-open><button type="button" class="fq-q" aria-expanded="true" aria-controls="fq-a0"><span>Umí děti počítat a násobilku?</span><svg class="fq-mark" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="fq-a" id="fq-a0" role="region"><div class="ans"><p>Děti řeší velké množství různých úloh a početní spoje i násobilku si při nich osvojují. Rychlost může přijít později. Když si spoj nevybaví, dokážou si ho dopočítat a násobilku si pak procvičují i na rychlost.</p></div></div></div>
       <div class="fq" ><button type="button" class="fq-q" aria-expanded="false" aria-controls="fq-a1"><span>Nerozumím zadání úkolu. Jak mám pomoct?</span><svg class="fq-mark" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="fq-a" id="fq-a1" role="region"><div class="ans"><p>Nechte si ho od dítěte vysvětlit. Když si neví rady, povzbuďte ho, ať to druhý den řekne ve škole. Často úlohu vyřeší se spolužáky. Když se to opakuje, ozvěte se učiteli či učitelce. <a href="#pry-3">Mám VŠ a tuhle matiku nechápu! Co za tím je?</a></p></div></div></div>
