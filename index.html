@@ -292,9 +292,11 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 .panel[hidden] { display: none; }
 .panel-grid { display: grid; gap: 3rem; }
 @media (min-width: 960px) { .panel-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5rem; align-items: start; } }
-.panel-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; margin-bottom: 2.5rem; }
+.panel-heading { --art-size: clamp(6.75rem, 11vw, 9.5rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; margin-bottom: 2.5rem; }
 .panel-title { max-width: 36ch; color: var(--primary); font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.3px; }
-.panel-heading img { height: clamp(6.75rem, 11vw, 9.5rem); width: auto; }
+.panel-heading img { height: var(--art-size); width: auto; }
+/* Bílý kruh zabírá 300 ze 420 jednotek na výšku, zbytek přesahuje nad a pod nadpis. */
+#pomoci .panel-heading img { width: var(--art-size); height: auto; margin-block: calc(-.2 * var(--art-size)); }
 .panel .lead { margin-top: 0; }
 .panel .body { margin-top: 1.75rem; }
 .steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 0; }
@@ -321,8 +323,6 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 .help-lead h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.3px; line-height: 1.12; }
 .help-lead p { margin-top: .9rem; font-size: 1.1875rem; line-height: 1.5; color: var(--muted); max-width: 26rem; }
 .help-right { max-width: 36rem; justify-self: end; width: 100%; display: grid; gap: 2.5rem; }
-.help-right .cta-band { margin: 0; }
-.help-right .tip { margin: 0; }
 .chat { background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 24px 50px -30px rgb(0 29 44 / .25); width: 100%; }
 @media (max-width: 559px) { .chat { padding: 1.25rem; } }
 .chat-label { font-weight: 600; color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; }
@@ -338,9 +338,16 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 .cases { display: grid; gap: 1.75rem; margin-top: 3rem; max-width: 30rem; }
 .case h3 { font-size: 1.25rem; margin-bottom: .5rem; }
 .case p { color: var(--muted); }
-.tip { margin-top: 3.5rem; font-size: 1.0625rem; line-height: 1.6; max-width: 52rem; }
+.tip { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .45rem 1.25rem; font-size: 1.0625rem; line-height: 1.6; }
+.tip .app-icon { grid-row: span 2; width: 5rem; border-radius: 22%; box-shadow: var(--shadow); }
+.app-icon img { border-radius: inherit; }
 .tip .tag { display: inline-block; background: var(--tertiary); color: var(--primary-dark); font-weight: 600; border-radius: var(--radius); padding: 0 .55rem; margin-right: .35rem; }
 .tip a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 559px) {
+  .tip { align-items: center; gap: 1rem; }
+  .tip .app-icon { grid-row: auto; width: 4rem; }
+  .tip p:last-child { grid-column: 1 / -1; }
+}
 .sblock h3 { font-size: 1.3rem; margin-bottom: 1rem; }
 .sblock + .sblock { margin-top: 2.25rem; }
 .sblock.ask .checks li::before { border: 0; width: .55rem; height: .55rem; border-radius: 9999px; background: var(--tertiary); box-shadow: 0 0 0 2px var(--primary-dark); transform: none; top: .6em; }
@@ -483,6 +490,8 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 #skola .panel-grid { align-items: stretch; }
 #skola .help-lead { display: flex; flex-direction: column; }
 #skola .help-lead .cta-band { margin-top: auto; padding-top: 2.5rem; }
+#skola .btn[download] { text-wrap: balance; }
+#skola .btn[download] svg { flex: none; width: 1.2em; height: 1.2em; }
 #skola .help-right { display: flex; flex-direction: column; }
 #skola .chat { flex: 1; }
 #skola .checks { gap: .7rem; }
@@ -604,9 +613,9 @@ body.drawer-lock { overflow: hidden; }
   .tab, .tab[aria-selected="true"] { padding: .85rem .5rem; min-height: 4.25rem; align-items: center; justify-content: center; text-align: center; }
   .tab h3 { font-size: 1rem; }
   .panel { padding-block: 2rem 3.25rem; }
-  .panel-heading { gap: .875rem; margin-bottom: 2rem; }
+  .panel-heading { --art-size: clamp(4rem, 20vw, 6.5rem); gap: .875rem; margin-bottom: 2rem; }
   .panel-title { font-size: clamp(1.3rem, 6vw, 1.75rem); }
-  .panel-heading img { height: clamp(4rem, 20vw, 6.5rem); align-self: start; }
+  .panel-heading img { align-self: start; }
   .story li::before { left: 6px; }
   .story li { padding-top: 2.25rem; }
   .give .btn { font-size: 1.05rem; padding: 1.1rem 1rem; gap: .75rem; }
@@ -816,7 +825,7 @@ body.drawer-lock { overflow: hidden; }
       <div class="wrap">
         <div class="panel-heading">
           <h2 class="panel-title">Jak doma pracovat s&nbsp;dítětem, které se učí podle Hejného metody</h2>
-          <img src="assets/ilustrace/kluk-kruh.svg" alt="" width="300" height="300">
+          <img src="assets/ilustrace/kluk-kruh.svg" alt="" width="300" height="420">
         </div>
         <div class="panel-grid">
           <div class="help-lead">
@@ -837,8 +846,13 @@ body.drawer-lock { overflow: hidden; }
               <li style="--n:3"><p class="msg">„Já to taky nevím. Zkusíme to spolu?“</p></li>
             </ol>
           </div>
-          <p class="tip"><span class="tag">Tip</span> <strong>Hraje vaše dítě rádo na tabletu?</strong> Na Hejného metodě je založena česká vzdělávací hra <a href="https://matemag.cz/">Matemág</a>. Děti od 5 do 9 let v ní pomáhají hrdinům překonávat překážky a zároveň procvičují své matematické myšlení.</p>
-          <div class="cta-band"><a class="btn btn-primary btn-xl" href="#kontakt">Připojit se na webinář pro rodiče</a><a class="dl" href="#" download>Stáhnout brožuru pro rodiče (PDF)</a></div>
+          <div class="tip">
+            <a class="app-icon" href="https://apps.apple.com/us/app/mathmage-math-games-for-kids/id1493502546">
+              <img src="assets/foto/matemag.jpg" alt="Matemág v App Storu" width="512" height="512" loading="lazy">
+            </a>
+            <p><span class="tag">Tip</span> <strong>Hraje vaše dítě rádo na tabletu?</strong></p>
+            <p>Na Hejného metodě je založena česká vzdělávací hra <a href="https://matemag.cz/">Matemág</a>. Děti od 5 do 9 let v ní pomáhají hrdinům překonávat překážky a zároveň procvičují své matematické myšlení.</p>
+          </div>
           </div>
         </div>
       </div>
@@ -855,7 +869,13 @@ body.drawer-lock { overflow: hidden; }
             <h3>Hejného metoda stojí na učiteli.</h3>
             <p>Někde podle ní probíhá celá výuka, jinde učitel používá jen některé úlohy nebo principy a kombinuje je s jiným přístupem. Proto se může hodina ve dvou školách lišit.</p>
             <div class="cases"><div class="case"><h3>Kdy se ozvat</h3><p>Z jediné hodiny nebo stránky sešitu závěr dělat nejde, učitel může nový přístup teprve zkoušet. Ozvěte se, když má dítě z matematiky dlouhodobě strach nebo říká, že mu nejde. Nejdřív ho podpořte, aby se ozvalo samo, pak si promluvte s učitelem či učitelkou. To ostatně platí u jakékoli metody.</p></div></div>
-            <div class="cta-band"><a class="btn btn-primary btn-xl" href="#kontakt">Připojit se na webinář pro rodiče</a><a class="dl" href="#" download>Stáhnout brožuru pro rodiče (PDF)</a></div>
+            <div class="cta-band">
+              <a class="btn btn-primary btn-xl" href="#" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                Stáhnout brožuru pro rodiče (PDF)
+              </a>
+              <span role="status" hidden>Brožura zatím není k dispozici.</span>
+            </div>
           </div>
           <div class="help-right">
             <div class="chat school">
@@ -1061,6 +1081,12 @@ body.drawer-lock { overflow: hidden; }
   navLinks.forEach(function (a) { var t = $(a.getAttribute('href')); if (t) spy.observe(t); });
 
   /* ---------- záložky ---------- */
+  // Dokud odkaz nemá cílové PDF, nestahovat místo něj samotnou stránku.
+  var brochure = $('#skola a[download][href="#"]');
+  if (brochure) brochure.addEventListener('click', function (e) {
+    e.preventDefault();
+    $('#skola .cta-band [role="status"]').hidden = false;
+  });
   var tabs = $$('.tab'), panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
   function activate(i, focus) {
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
