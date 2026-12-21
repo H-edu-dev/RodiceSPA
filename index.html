@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <script src="brana.js"></script>
 <title>Prý… Co se povídá o Hejného metodě | H-MAT</title>
-<meta name="description" content="Vybíráte pro dítě školu a slyšíte o Hejného metodě? Ukážeme vám, co se v hodinách děje a co to dítěti dává – ať se můžete rozhodnout sami.">
+<meta name="description" content="Zajímá vás, jak funguje Hejného metoda a co přináší vašemu dítěti? Ať už školu pro své dítě teprve vybíráte, nebo se vaše dítě Hejného metodou již učí, pomůžeme vám lépe porozumět jejím principům.">
 <link rel="icon" href="https://www.h-mat.cz/images/icon/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/subset-ComeniaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/subset-ComeniaSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -183,8 +183,6 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
 .play b { width: 3.6rem; height: 3.6rem; border-radius: 9999px; background: var(--secondary); display: grid; place-items: center; transition: background-color .15s, color .15s, transform .2s var(--ease); }
 .play svg { width: 1.2rem; height: 1.2rem; fill: currentColor; margin-left: 3px; }
 .video-frame:hover .play b { background: var(--tertiary); color: var(--primary-dark); transform: scale(1.07); }
-.video::before { content: ""; position: absolute; z-index: -1; width: 11rem; height: 11rem; border-radius: 9999px; background: var(--tertiary); right: -1rem; top: -1.5rem; }
-@media (min-width: 960px) { .video::before { width: 12rem; height: 12rem; right: -2.5rem; top: -2.5rem; } }
 .video-cap { margin-top: .8rem; font-size: .875rem; color: var(--muted); }
 @media (min-width: 900px) and (max-height: 850px) {
   .rotator-wrap { padding-block: 2.25rem; }
@@ -195,16 +193,36 @@ button, input { font: inherit; letter-spacing: inherit; color: inherit; }
   .video-frame { aspect-ratio: 16 / 9; }
 }
 
-/* ===== PRUH DŮVĚRY ===== */
-.proof { background: #fff; padding-block: 1.5rem 3rem; }
-.proof .wrap { padding-block: 0; }
-.proof-grid { display: grid; gap: 3rem; align-items: start; }
-@media (min-width: 960px) { .proof-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6rem; } }
-.proof h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); letter-spacing: -.4px; max-width: 30rem; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-.stat b { display: block; font-size: clamp(2.2rem, 3.6vw, 3.25rem); line-height: 1; font-weight: 600; color: var(--primary); letter-spacing: -1px; }
-.stat span { display: block; margin-top: .9rem; font-size: 1rem; line-height: 1.4; color: var(--muted); max-width: 12rem; }
-@media (max-width: 759px) { .stats { grid-template-columns: 1fr; gap: 2rem; } }
+/* ===== 50 LET HEJNÉHO METODY ===== */
+.proof { background: var(--tint-15); padding-block: clamp(2.25rem, 4vw, 3.75rem); }
+.proof-head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.proof h2 { display: flex; align-items: center; gap: clamp(.85rem, 2vw, 1.75rem); font-size: clamp(1.9rem, 2.85vw, 2.25rem); letter-spacing: -.02em; }
+.proof h2 img { flex: none; width: clamp(8rem, 13vw, 11rem); }
+.proof h2 span { max-width: 32ch; }
+.proof .dl { flex: none; gap: .65rem; font-size: 1.0625rem; }
+.proof .dl svg { flex: none; width: 1.3em; height: 1.3em; }
+.stats {
+  display: grid; grid-template-columns: 1fr 1.2fr 1.1fr;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem); padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 3vw, 3rem); border-top: 1px solid var(--line-blue);
+}
+.stat { display: flex; align-items: center; gap: 1rem; }
+.stat b { color: var(--primary-dark); font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.stat span { line-height: 1.4; color: var(--ink); text-wrap: balance; }
+@media (max-width: 1050px) {
+  .proof-head { flex-direction: column; align-items: start; gap: 1.5rem; }
+  .proof .dl { margin-left: calc(clamp(8rem, 13vw, 11rem) + 2vw); }
+  .stat { flex-direction: column; align-items: start; gap: .75rem; }
+}
+@media (max-width: 719px) {
+  .proof h2 { font-size: clamp(1.25rem, 5.2vw, 1.85rem); }
+  .proof h2 img { width: 28%; }
+  .proof .dl { margin-left: 0; font-size: clamp(.9375rem, 4.5vw, 1rem); }
+  .stats { grid-template-columns: 1fr; gap: 1.25rem; }
+  .stat { display: grid; grid-template-columns: 6.8rem 1fr; align-items: center; gap: 1rem; }
+  .stat b { font-size: 1.875rem; }
+  .stat span { font-size: .95rem; }
+}
 
 /* ===== MÝTY ===== */
 .sec-head { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
@@ -584,14 +602,6 @@ body.drawer-lock { overflow: hidden; }
   #pry .sec-head { margin-bottom: 2rem; }
   .btn-xl { padding: 1.05rem 1.5rem; font-size: 1.125rem; width: 100%; }
   .cta-band { margin-top: 2.25rem; }
-  .video::before { width: 7rem; height: 7rem; right: -.5rem; top: -1.25rem; }
-  .stats { grid-template-columns: 1fr; gap: 1.25rem; }
-  .stat { display: grid; grid-template-columns: 6.25rem 1fr; align-items: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line-blue); }
-  .stat:first-child { border-top: 0; padding-top: 0; }
-  .stat b { font-size: 2rem; }
-  .stat span { margin-top: 0; max-width: none; font-size: .95rem; }
-  .proof { padding-bottom: 2.5rem; }
-  .proof-grid { gap: 2rem; }
   .tab, .tab[aria-selected="true"] { padding: .85rem .5rem; min-height: 4.25rem; align-items: center; justify-content: center; text-align: center; }
   .tab h3 { font-size: 1rem; }
   .panel { padding-block: 2.5rem 3.25rem; }
@@ -685,8 +695,8 @@ body.drawer-lock { overflow: hidden; }
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-sub">
-        <p>Vybíráte pro dítě školu, slyšíte o Hejného metodě a nejste si jisti, co to pro vás a vaše dítě bude znamenat?</p>
-        <p>Hejného metoda je způsob výuky matematiky, ve kterém děti na postupy přicházejí řešením úloh a společnou diskusí. Ukážeme vám, co se v hodinách děje a co to dítěti dává v matematice i mimo ni, ať se můžete rozhodnout sami.</p>
+        <p>Zajímá vás, jak funguje Hejného metoda a co přináší vašemu dítěti?</p>
+        <p>Ať už školu pro své dítě teprve vybíráte, nebo se vaše dítě Hejného metodou již učí, pomůžeme vám lépe porozumět jejím principům. Ukážeme vám, co se v hodinách matematiky odehrává, jaké dovednosti děti rozvíjejí a jak je můžete na jejich cestě učením podpořit.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary btn-xl" href="#kontakt">Připojit se na webinář pro rodiče</a>
@@ -704,13 +714,21 @@ body.drawer-lock { overflow: hidden; }
 
 <!-- ===================== DŮVĚRA ===================== -->
 <section class="proof" aria-label="Proč nám věřit">
-  <div class="wrap"><div class="proof-grid">
-    <h2>50 let pomáháme učitelům učit matematiku tak, aby jí děti rozuměly.</h2>
+  <div class="wrap">
+    <div class="proof-head">
+      <h2>
+        <img src="assets/ilustrace/50-let.svg" width="207" height="123" alt="50">
+        <span>let pomáháme učitelům učit matematiku tak, aby jí děti rozuměly.</span>
+      </h2>
+      <a class="dl" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Stáhnout brožuru pro rodiče (PDF)
+      </a>
+    </div>
     <div class="stats">
       <div class="stat"><b>800+</b><span>škol, kde se metoda učí částečně nebo plně</span></div>
-      <div class="stat"><b>1 500+</b><span>učitelů prošlo našimi semináři a letními školami</span></div>
+      <div class="stat"><b>25&nbsp;000+</b><span>učitelů prošlo našimi semináři a letními školami</span></div>
       <div class="stat"><b>TIMSS</b><span>čtvrťáci z Hejného výuky opakovaně lépe: 2015, 2019, 2023</span></div>
-    </div>
     </div>
   </div>
 </section>
@@ -888,7 +906,7 @@ body.drawer-lock { overflow: hidden; }
       <div><h3>Co když doma nemáme čas mu s matikou pomáhat?</h3><p>Metoda pomáhá všem dětem a nejvíc těm, které to mají doma těžší. Rozdíl ve výsledcích je u nich největší.</p></div>
     </div>
     <a class="more-link" href="https://www.h-mat.cz/zkusenosti"><svg class="ico"><use href="#i-arrow"/></svg>Všechny výzkumy a studie</a>
-    <div class="cta-band"><a class="btn btn-primary btn-xl" href="#kontakt">Připojit se na webinář pro rodiče</a><a class="dl" href="#" download>Stáhnout brožuru pro rodiče (PDF)</a></div>
+    <div class="cta-band"><a class="btn btn-primary btn-xl" href="#kontakt">Připojit se na webinář pro rodiče</a></div>
   </div>
 </section>
 
@@ -931,7 +949,7 @@ body.drawer-lock { overflow: hidden; }
     <div class="support-grid">
       <div class="big-circle"><img class="bv" src="assets/ilustrace/budte-v-obraze-bez-kruhu.svg" alt="" width="368" height="240"><div><h2 id="pracujeme-title">Pomáháme<br>učitelům, aby metodu uměli co nejlépe</h2><p>Hejného metoda stojí na učiteli. Proto podporujeme ty, kdo ji chtějí používat.</p></div></div>
       <div class="sup-list">
-        <div class="sup-item"><h3>Semináře a letní školy</h3><p>Prošlo jimi přes 1 500 učitelů a mnozí se vracejí.</p></div>
+        <div class="sup-item"><h3>Semináře a letní školy</h3><p>Prošlo jimi přes 25&nbsp;000 učitelů a mnozí se vracejí.</p></div>
         <div class="sup-item"><h3>Mentoring přímo ve škole</h3><p>Lektor je v hodinách s učitelem a pak s ním mluví o tom, co se dělo.</p></div>
         <div class="sup-item"><h3>Kompetenční rámec a nástroje pro mentory</h3><p>Vzniká popis toho, co má učitel Hejného metody umět. Cílem je mít mentora v každém kraji pro každý stupeň.</p></div>
       </div>
